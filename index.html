@@ -1,0 +1,2198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.png" type="image/png">
+<meta name="theme-color" content="#ff6b9a">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Memora Aboutuss 💌</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:'Inter',sans-serif;
+  background:
+    linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+    url('bg.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment:scroll;
+  color:#f5f5f5;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:40px 15px;
+}
+
+body::before{
+  content:"";
+  position:fixed;
+  width:100%;height:100%;
+  backdrop-filter: grayscale(100%) brightness(0.6);
+  z-index:-1;
+}
+
+h1{
+  font-family:'Playfair Display',serif;
+  margin-bottom:30px;
+}
+
+.container{
+  width:100%;
+  max-width:420px;
+  margin:auto;
+}
+
+/* cards */
+.card{
+  background:rgba(255,255,255,0.05);
+  border-radius:18px;
+  padding:18px;
+  margin-bottom:15px;
+  border:1px solid rgba(255,255,255,0.08);
+  cursor:pointer;
+}
+
+/* pages */
+.page{
+  display:none;
+  position:fixed;
+  top:0;left:0;
+  width:100%;height:100%;
+  background:#0f0f0f;
+  z-index:999;
+  padding: 16px 20px;
+  overflow:auto;
+  text-align:center;
+  animation: fadeIn 0.3s ease;
+}
+@keyframes fadeIn{
+  from{
+    opacity:0;
+    transform:scale(0.98);
+  }
+  to{
+    opacity:1;
+    transform:scale(1);
+  }
+}
+
+#galleryMedia{
+  transition: all 0.3s ease;
+}
+
+.backBtn{
+  position:absolute;
+  top:20px;
+  left:20px;
+  background:none;
+  border:1px solid #aaa;
+  color:#aaa;
+  padding:5px 10px;
+  border-radius:8px;
+}
+
+/* inputs */
+input{
+  width:100%;
+  padding:10px;
+  border-radius:10px;
+  border:none;
+  margin-top:10px;
+  background:rgba(255,255,255,0.08);
+  color:white;
+}
+
+button{
+  width:100%;
+  margin-top:10px;
+  padding: 16px 20px;
+  border-radius:10px;
+  border:none;
+  background:linear-gradient(135deg,#ff7eb3,#ff758c);
+  color:white;
+  cursor:pointer;
+}
+
+img{width:100%;border-radius:10px;margin-top:15px}
+audio{width:100%;margin-top:10px}
+
+/* secrets */
+
+
+/* Floating movement */
+@keyframes floatLetter {
+  0%   { transform: translateY(0px); }
+  50%  { transform: translateY(-18px); }
+  100% { transform: translateY(0px); }
+}
+
+/* Secret letters */
+.secret {
+  position: fixed;
+  font-size: 28px;
+  cursor: pointer;
+  animation: floatLetter 4s ease-in-out infinite;
+  z-index: 50;
+}
+
+/* make each move differently */
+.secret:nth-child(1){ animation-delay:0s; }
+.secret:nth-child(2){ animation-delay:1.5s; }
+.secret:nth-child(3){ animation-delay:3s; }
+
+
+
+@keyframes glow{
+  from{filter: drop-shadow(0 0 4px rgba(255,120,150,0.4));}
+  to{filter: drop-shadow(0 0 12px rgba(255,120,150,0.9));}
+}
+
+/* breakup */
+#breakupModal{
+  position:fixed;
+  width:100%;height:100%;
+  background:rgba(0,0,0,0.9);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  z-index:1000;
+}
+
+.puzzle-board{
+  width:320px;
+  height:320px;
+  margin:20px auto;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:4px;
+}
+
+.puzzle-tile{
+  width:100%;
+  height:100%;
+  aspect-ratio:1/1;
+  background-size:300% 300%;
+  border-radius:10px;
+  cursor:pointer;
+  transition:0.2s;
+}
+
+.puzzle-empty{
+  background:transparent;
+  cursor:default;
+}
+
+#puzzlePage .puzzle-board{
+  width:320px;
+  height:320px;
+  margin:20px auto;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:4px;
+}
+
+.calendar{
+  display:grid;
+  grid-template-columns: repeat(7,1fr);
+  gap:10px;
+  margin-top:20px;
+}
+
+.day{
+  padding:15px;
+  text-align:center;
+  border-radius:10px;
+  background:rgba(255,255,255,0.05);
+  cursor:pointer;
+  transition:0.2s;
+}
+
+.day:hover{
+  background:rgba(255,120,150,0.3);
+}
+
+body{
+  margin:0;
+  padding:0;
+}
+
+/* highlight saved memory dates */
+.highlight{
+  background: linear-gradient(135deg,#ff7eb3,#ff758c);
+  color:white;
+  font-weight:bold;
+  box-shadow:0 0 10px rgba(255,120,150,0.8);
+}
+
+/* small glowing dot */
+.dot{
+  display:block;
+  width:6px;
+  height:6px;
+  background:white;
+  border-radius:50%;
+  margin:5px auto 0;
+}
+
+.game-board{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+  margin-top:20px;
+}
+
+.game-card {
+  width: 100%;
+  aspect-ratio: 1/1; /* Square cards */
+  min-width:0;
+  font-size:clamp(18px,5vw,32px);
+  border-radius: 14px;
+  display:flex;
+  background: linear-gradient(145deg, #1f1f1f, #2a2a2a);
+  box-shadow: 5px 5px 15px rgba(0,0,0,0.5), -5px -5px 15px rgba(255,255,255,0.05);
+  cursor: pointer;
+  justify-content:center;
+  align-items:center;
+  perspective: 1000px;
+  position: relative;
+  transition: transform 0.3s ease;
+}
+
+.game-card.flipped .front {
+  transform: rotateY(180deg);
+}
+
+.game-card.flipped .back {
+  transform: rotateY(0deg);
+}
+
+.game-card .front, .game-card .back {
+  position: absolute;
+  width: 100%; height: 100%;
+  backface-visibility: hidden;
+  border-radius: 20px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2rem;
+  transition: transform 0.5s;
+}
+
+.game-card .front {
+  background: #1f1f1f;
+  color: white;
+  transform: rotateY(0deg);
+}
+
+.game-card .back {
+  background: linear-gradient(135deg,#ff758c,#ff7eb3);
+  transform: rotateY(180deg);
+  color: white;
+  font-size: 2rem;
+}
+
+.card{
+  width:100%;
+  height:75px;
+
+  /* SAME STYLE AS BREAKUP BOX */
+  background:transparent;
+
+
+
+  border:1px solid rgba(255,255,255,0.35);
+  border-radius:16px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  font-size:22px;
+  color:white;
+
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.card:hover{
+  transform:scale(1.03);
+  background:rgba(255,255,255,0.10);
+}
+
+.card.flipped{
+  background:white;
+}
+
+.card.matched{
+  background:#9cffc7;
+}
+
+
+.level-map {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+  gap: 15px;
+  padding: 20px 0;
+  scroll-behavior: smooth;
+  overflow-x:auto;
+  padding-bottom:10px;
+}
+
+.level-node{
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 18px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+/* unlocked */
+.level-open{
+  background:linear-gradient(135deg,#ff758c,#ff7eb3);
+  color:white;
+  box-shadow:0 0 15px rgba(255,120,150,.6);
+}
+
+/* locked */
+.level-locked{
+  background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.3);
+  color:#aaa;
+  cursor:not-allowed;
+}
+
+/* keep puzzle size inside page only */
+#puzzlePage .puzzle-board{
+  width:320px;
+  height:320px;
+  margin:20px auto;
+}
+
+.secret-modal{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.7);
+display:none;
+justify-content:center;
+align-items:center;
+z-index:999;
+}
+
+.secret-box{
+width:90%;
+max-width:320px;
+max-height:80vh;
+background:#000;
+padding:15px;
+border-radius:20px;
+text-align:center;
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:10px;
+overflow:hidden; 
+}
+
+input, select, textarea{
+  font-size:16px;
+}
+
+button{
+  min-height:48px;
+}
+
+#secretImage{
+max-width:100%;
+max-height:45vh;   /* ⭐ keeps image small */
+width:auto;
+height:auto;
+
+object-fit:contain;
+border-radius:12px;
+}
+
+.secret-box p{
+color:white;
+font-size:20px;
+background:rgba(0,0,0,0.6);
+padding:10px;
+border-radius:10px;
+}
+
+.secret-box button{
+margin-top:15px;
+padding:8px 15px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+flex-shrink:0;
+}
+
+#gameBoard{
+width:100%;
+max-width:100vw;
+margin:auto;
+
+display:grid;
+gap:8px;
+
+justify-content:center;
+}
+
+body{
+overflow-x:hidden;
+}
+
+/* =========================
+   📱 MOBILE RESPONSIVE FIX
+========================= */
+
+.page{
+  width:100vw;
+  height:100vh;
+  overflow-y:auto;
+  overflow-x:hidden;
+}
+
+/* Prevent sideways scroll everywhere */
+html, body{
+  max-width:100vw;
+  overflow-x:hidden;
+}
+
+/* Memory game auto-fit */
+.game-board{
+  width:100%;
+  max-width:95vw;
+  margin:auto;
+}
+
+/* Puzzle auto-scale */
+#puzzlePage .puzzle-board{
+  width:min(90vw,320px);
+  height:min(90vw,320px);
+}
+
+/* Secret letters smaller on phone */
+@media(max-width:600px){
+  .secret{
+    font-size:22px;
+  }
+
+  h1{
+    font-size:22px;
+  }
+
+  button{
+    font-size:16px;
+  }
+}
+
+.gamePopup{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.7);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+}
+
+.gameBox{
+    background:rgb(196, 206, 104);
+    width:90%;
+    max-width:400px;
+    padding:20px;
+    border-radius:15px;
+    text-align:center;
+    max-height:90vh;
+    overflow-y:auto;
+}
+
+.gameBox button{
+    width:100%;
+    margin:8px 0;
+    padding:10px;
+    border:none;
+    border-radius:10px;
+    background:#ff6b81;
+    color:white;
+    font-size:16px;
+}
+
+.closeBtn{
+    position:absolute;
+    right:15px;
+    top:10px;
+    background:none;
+    color:black;
+    font-size:20px;
+}
+
+.birthday-popup{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.85);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+}
+
+.birthday-box{
+    background:#fff;
+    padding:25px;
+    border-radius:20px;
+    text-align:center;
+    width:85%;
+    max-width:350px;
+    animation:pop 0.6s ease;
+}
+
+.birthday-box h1{
+    font-size:24px;
+    color:#ff4d6d;
+}
+
+.birthday-box button{
+    margin-top:15px;
+    padding:10px 20px;
+    border:none;
+    border-radius:12px;
+    background:#ff4d6d;
+    color:white;
+    font-size:16px;
+}
+
+@keyframes pop{
+    from{transform:scale(0.5);opacity:0;}
+    to{transform:scale(1);opacity:1;}
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+.firework{
+  position:fixed;
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:white;
+  pointer-events:none;
+  z-index:9999;
+  animation: explode 1s ease-out forwards;
+}
+
+@keyframes explode{
+  from{
+    transform:scale(1);
+    opacity:1;
+  }
+  to{
+    transform:scale(15);
+    opacity:0;
+  }
+}
+
+.balloon{
+  position: fixed;
+  bottom: -120px;
+  font-size: 40px;
+  animation: floatUp linear forwards;
+  z-index: 9998;
+  pointer-events: none;
+}
+
+@keyframes floatUp{
+  from{
+    transform: translateY(0);
+    opacity:1;
+  }
+  to{
+    transform: translateY(-120vh);
+    opacity:0;
+  }
+}
+
+#musicToggle{
+  position:fixed;
+
+  top:20px;      /* moved to top */
+  right:20px;    /* top-right corner */
+
+  font-size:24px;
+  background:rgba(255,255,255,0.85);
+  padding:10px 14px;
+  border-radius:50%;
+  cursor:pointer;
+  z-index:9999;
+
+  box-shadow:0 4px 10px rgba(0,0,0,0.2);
+  user-select:none;
+  transition:0.3s;
+}
+
+#musicToggle:hover{
+  transform:scale(1.1);
+}
+</style>
+</head>
+
+<body>
+  <!-- INTRO -->
+<div id="intro" style="
+position:fixed;
+top:0;
+left:0;
+width:100vw;
+height:100vh;
+background:#0f0f0f;
+display:flex;
+align-items:center;
+justify-content:center;
+flex-direction:column;
+z-index:9999;
+overflow:hidden;
+">
+  <h1 id="introName"></h1>
+  <p style="opacity:0;animation:fadeIn 2s forwards 2.5s;">just for you, Shagneya…</p>
+</div>
+
+<h1>Hi Shagneya 💌</h1>
+
+<div class="container">
+
+<div class="card" onclick="openPage('page1')" >Open when you're feeling low</div>
+<div class="card" onclick="openPage('page2')">Open when you miss me</div>
+<div class="card" onclick="openPage('page3')">Open when you can't sleep</div>
+<div class="card" onclick="openPage('calendarPage')">
+  View Our Memories 📅
+</div>
+<div class="card" onclick="openPage('uploadPage')">
+  Add Memory ➕
+</div>
+
+</div>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page">
+<button class="backBtn" onclick="closePage()">← Back</button>
+<h2>Feeling low</h2>
+
+<input type="password" id="p1" placeholder="Enter password">
+<button onclick="unlockPage('p1','low123','content1')">Unlock</button>
+
+<div id="content1" style="display:none;">
+<p>I'm always here for you ❤️</p>
+<img src="aaa3.jpeg">
+<img src="sss19.jpeg">
+<img src="sss4.jpeg">
+<img src="sss7.jpeg">
+<audio controls src="voice1.ogg"></audio>
+</div>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page">
+<button class="backBtn" onclick="closePage()">← Back</button>
+<h2>You miss me</h2>
+
+<input type="password" id="p2">
+<button onclick="unlockPage('p2','miss123','content2')">Unlock</button>
+
+<div id="content2" style="display:none;">
+<p>I miss you too ❤️</p>
+<img src="aaa11.jpeg">
+<img src="gameimage18.jpeg">
+<img src="sss10.jpeg">
+<img src="gameimage22.jpeg">
+<audio controls src="music/music2.mpeg"></audio>
+</div>
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3" class="page">
+<button class="backBtn" onclick="closePage()">← Back</button>
+<h2>Can't sleep</h2>
+
+<input type="password" id="p3">
+<button onclick="unlockPage('p3','sleep123','content3')">Unlock</button>
+
+<div id="content3" style="display:none;">
+<p>Close your eyes… I’m right here ❤️</p>
+<img src="sss8.jpeg">
+<img src="sss13.jpeg">
+<img src="sss17.jpeg">
+<img src="sss3.jpeg">
+<audio controls src="music/music1.mpeg"></audio>
+</div>
+</div>
+
+<!--upload page-->
+<div id="uploadPage" class="page">
+  <button class="backBtn" onclick="closePage()">← Back</button>
+  <h2>Add Memory 💖</h2>
+
+  <input type="date" id="memoryDate">
+  <input type="file" id="memoryFile" accept="image/*,video/*">
+
+  <button onclick="saveMemory()">Save</button>
+</div>
+
+
+<!--calender-->
+<div id="calendarPage" class="page">
+  
+  <!-- BACK BUTTON (KEEP THIS ALWAYS) -->
+  <button class="backBtn" onclick="closePage()">← Back</button>
+  <h2>Our Memories 📅</h2>
+  <!-- MONTH + YEAR + NAVIGATION -->
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+    <button onclick="changeMonth(-1)">⬅️</button>
+    <h2 id="calendarTitle"></h2>
+    <button onclick="changeMonth(1)">➡️</button>
+  </div>
+
+  <!-- CALENDAR GRID -->
+  <div id="calendar" class="calendar"></div>
+
+</div>
+
+<!-- BREAKUP -->
+<div style="margin-top:20px;">
+<button onclick="openBreakup()" style="background:none;border:1px solid #aaa;color:#aaa;">
+If you ever want to break up
+</button>
+<button onclick="openGame()">🎮 Memory Match</button>
+<button onclick="openPuzzle()">🧩 Photo Puzzle</button>
+</div>
+
+<div class="secret permanent"
+     style="top:10%;left:90%;"
+     onclick="openQuiz()">❓</div>
+
+<div id="breakupModal">
+<p>Are you sure? 🥺</p>
+<div style="display:flex;gap:10px;">
+<button onclick="noBreakup()">No</button>
+<button id="yesBtn" onclick="handleYes()">Yes</button>
+</div>
+</div>
+
+<!-- SECRETS -->
+<div class="secret permanent"
+style="top:20%;left:10%;"
+onclick="openSecret({text:'I love you more than you realize ❤️' , bg:'bg.jpg'})">
+💌
+</div>
+
+<div class="secret permanent"
+style="top:60%;left:80%;"
+onclick="openHidden()">
+💌
+</div>
+
+<div class="secret permanent"
+style="bottom:120px;right:30px;"
+onclick="openSecret({text:'No matter what happens, I’m always choosing you.' , bg:'gameimage23.jpeg'})">
+💌
+</div>
+
+<div id="secretModal" class="secret-modal">
+
+  <div id="secretBox" class="secret-box">
+
+      <img id="secretImage">
+
+      <p id="secretText"></p>
+
+      <button onclick="closeSecret()">Close ❤️</button>
+
+  </div>
+
+</div>
+
+<!-- HIDDEN PAGE -->
+<div id="hiddenPage" class="page">
+<h2>Just for you ❤️</h2>
+<p>
+If you found this… it means you explored everything.<br><br>
+I made this because you matter to me more than I can explain.<br><br>
+And no matter what… I’ll always choose you.
+</p>
+<button onclick="closeHidden()">Close</button>
+</div>
+
+<div id="gamePage" class="page">
+  <button class="backBtn" onclick="closeGame()">← Back</button>
+
+  <h2 id="levelTitle">Level 1</h2>
+
+  <!-- ⭐ LEVEL ROAD MAP -->
+  <div id="levelMap" class="level-map"></div>
+
+  <!-- ⭐ GAME BOARD -->
+  <div id="gameBoard" class="game-board"></div>
+
+  <div id="scoreBoard">
+    Moves: <span id="moves">0</span> |
+    Best: <span id="bestScore">--</span>
+  </div>
+</div>
+
+<div id="puzzlePage" class="page">
+  <button class="backBtn" onclick="closePuzzle()">← Back</button>
+
+  <h2>🧩 Our Photo Puzzle</h2>
+
+  <select id="puzzleImageSelect" onchange="loadPuzzleImage()">
+    <option value="gameimage1.jpeg">Photo 1</option>
+    <option value="gameimage2.jpeg">Photo 2</option>
+    <option value="gameimage3.jpeg">Photo 3</option>
+    <option value="gameimage4.jpeg">Photo 4</option>
+    <option value="gameimage5.jpeg">Photo 5</option>
+    <option value="gameimage6.jpeg">Photo 6</option>
+    <option value="gameimage7.jpeg">Photo 7</option>
+    <option value="gameimage8.jpeg">Photo 8</option>
+    <option value="gameimage9.jpeg">Photo 9</option>
+    <option value="gameimage10.jpeg">Photo 10</option>
+    <option value="gameimage28.jpeg">Photo 11</option>
+    <option value="gameimage12.jpeg">Photo 12</option>
+    <option value="gameimage13.jpeg">Photo 13</option>
+    <option value="gameimage14.jpeg">Photo 14</option>
+    <option value="gameimage15.jpeg">Photo 15</option>
+    <option value="gameimage16.jpeg">Photo 16</option>
+    <option value="gameimage17.jpeg">Photo 17</option>
+    <option value="gameimage18.jpeg">Photo 18</option>
+    <option value="gameimage19.jpeg">Photo 19</option>
+    <option value="gameimage20.jpeg">Photo 20</option>
+    <option value="gameimage21.jpeg">Photo 21</option>
+    <option value="gameimage22.jpeg">Photo 22</option>
+    <option value="gameimage23.jpeg">Photo 23</option>
+    <option value="gameimage24.jpeg">Photo 24</option>
+    <option value="gameimage25.jpeg">Photo 25</option>
+  </select>
+
+  <button onclick="shufflePuzzle()">Shuffle</button>
+
+  <div id="puzzleBoard" class="puzzle-board"></div>
+</div>
+
+<div id="quizGame" class="gamePopup">
+
+  <div class="gameBox">
+
+    <button class="closeBtn" onclick="closeQuiz()">✖</button>
+
+    <h2>❤️ Love Quiz ❤️</h2>
+
+    <p id="question"></p>
+
+    <div id="answers"></div>
+
+    <p id="quizResult"></p>
+
+  </div>
+
+</div>
+
+<script>
+  // ===== Birthday Settings =====
+const specialDay = {
+    month: 4,   // April = 4
+    day: 4,     // Date
+    message: "Happy Birthday My Love ❤️🎂"
+};
+
+const nightPlaylist = [
+ "music/music1.mpeg",
+ "music/music2.mpeg"
+];
+// ==========================
+// 🔥 INTRO (UNCHANGED)
+// ==========================
+const text="For You, Shagneya 💌";
+let i=0;
+function typeEffect(){
+  if(i<text.length){
+    document.getElementById("introName").innerHTML+=text.charAt(i);
+    i++;
+    setTimeout(typeEffect,80);
+  }
+}
+typeEffect();
+setTimeout(()=>{document.getElementById('intro').style.display='none'},5000);
+
+
+// ==========================
+// 🔥 PAGE SYSTEM (FIXED)
+// ==========================
+function openPage(id){
+  document.querySelectorAll('.page').forEach(p=>{
+    p.style.display='none';
+  });
+
+  document.getElementById(id).style.display='block';
+
+  if(id === "calendarPage"){
+    setTimeout(() => {
+      loadMemories(); // ✅ now localStorage
+    }, 100);
+  }
+}
+
+function closePage(){
+  document.querySelectorAll('.page').forEach(p=>{
+    p.style.display='none';
+  });
+}
+
+
+// ==========================
+// 🔥 PASSWORD
+// ==========================
+function unlockPage(id,pass,content){
+  if(document.getElementById(id).value===pass){
+    document.getElementById(content).style.display='block';
+  }else alert("Wrong password");
+}
+
+
+// ==========================
+// 🔥 SECRETS
+// ==========================
+function openSecret(secret){
+   // allow plain text also
+  if(typeof secret === "string"){
+      secret = { text: secret };
+  }
+
+  if(secret.bg){
+
+    document.getElementById("secretModal").style.display="flex";
+
+    const img=document.getElementById("secretImage");
+    const text=document.getElementById("secretText");
+
+    img.src=secret.bg;
+    img.style.display="block";
+
+    text.innerText=secret.text;
+
+  }else{
+    alert(secret.text);
+  }
+
+}
+
+function openHidden(){
+  document.getElementById('hiddenPage').style.display='block';
+}
+function closeHidden(){
+  document.getElementById('hiddenPage').style.display='none';
+}
+
+
+// ==========================
+// 🔥 BREAKUP (UNCHANGED)
+// ==========================
+function openBreakup(){
+  document.getElementById('breakupModal').style.display='flex';
+}
+function noBreakup(){
+  alert("You're stuck with me ❤️");
+  document.getElementById('breakupModal').style.display='none';
+}
+
+let yesClicks=0;
+function moveButton(){
+  const btn=document.getElementById('yesBtn');
+  btn.style.position='relative';
+  btn.style.top=(Math.random()*120-60)+'px';
+  btn.style.left=(Math.random()*120-60)+'px';
+}
+
+function handleYes(){
+  yesClicks++;
+  if(yesClicks<=3){
+    moveButton();
+  }
+  else if(yesClicks===4){
+    alert("Nice try 😌 not happening.");
+  }
+  else if(yesClicks===5){
+    alert("I don’t think that’s an option ❤️");
+  }
+  else{
+    alert("Haha… no breakup. You're stuck with me 😄❤️");
+  }
+}
+
+
+// ==========================
+// 🔥 MEMORY SYSTEM (LOCAL STORAGE)
+// ==========================
+let memories = {};
+let currentDate = new Date();
+
+
+// ==========================
+// 🔥 SAVE MEMORY (COMPRESSED)
+// ==========================
+function saveMemory(){
+  const date = document.getElementById("memoryDate").value;
+  const file = document.getElementById("memoryFile").files[0];
+
+  if(!date || !file){
+    alert("Select date and image");
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = function(e){
+
+  let stored = JSON.parse(localStorage.getItem("memories")) || {};
+
+  if(!stored[date]){
+    stored[date] = [];
+  }
+
+  // 🔥 HANDLE IMAGE
+  if(file.type.startsWith("image")){
+    const img = new Image();
+    img.src = e.target.result;
+
+    img.onload = function(){
+      const canvas = document.createElement("canvas");
+      const ctx = canvas.getContext("2d");
+
+      const maxWidth = 800;
+      const scale = maxWidth / img.width;
+
+      canvas.width = maxWidth;
+      canvas.height = img.height * scale;
+
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+      const compressed = canvas.toDataURL("image/jpeg", 0.6);
+
+      stored[date].push({
+        type: "image",
+        url: compressed
+      });
+
+      localStorage.setItem("memories", JSON.stringify(stored));
+      closePage();
+      loadMemories();
+    }
+  }
+
+  // 🔥 HANDLE VIDEO
+  else if(file.type.startsWith("video")){
+    stored[date].push({
+      type: "video",
+      url: e.target.result
+    });
+
+    localStorage.setItem("memories", JSON.stringify(stored));
+    closePage();
+    loadMemories();
+  }
+}
+
+  reader.readAsDataURL(file);
+}
+
+
+// ==========================
+// 🔥 LOAD MEMORIES (FIXED)
+// ==========================
+function loadMemories(){
+  memories = JSON.parse(localStorage.getItem("memories")) || {};
+  generateCalendar();
+}
+
+
+// ==========================
+// 🔥 CALENDAR (FIXED)
+// ==========================
+function generateCalendar(){
+  const container = document.getElementById("calendar");
+  const title = document.getElementById("calendarTitle");
+
+  container.innerHTML = "";
+
+  const year = currentDate.getFullYear();
+  const month = currentDate.getMonth();
+
+  const monthNames = [
+    "January","February","March","April","May","June",
+    "July","August","September","October","November","December"
+  ];
+
+  title.innerText = `${monthNames[month]} ${year}`;
+
+  const firstDay = new Date(year, month, 1).getDay();
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+  for(let i=0;i<firstDay;i++){
+    container.appendChild(document.createElement("div"));
+  }
+
+  for(let i=1;i<=daysInMonth;i++){
+    const day = document.createElement("div");
+    day.className = "day";
+
+    const dateKey = `${year}-${String(month+1).padStart(2,'0')}-${String(i).padStart(2,'0')}`;
+
+    if(memories[dateKey]){
+      day.classList.add("highlight");
+
+      const img = document.createElement("img");
+
+        let firstItem = memories[dateKey];
+
+        if(Array.isArray(firstItem)){
+          firstItem = firstItem[0];
+        }
+
+        // OLD STORAGE
+        if(typeof firstItem === "string"){
+          img.src = firstItem;
+        }
+
+        // NEW STORAGE
+        else if(firstItem && firstItem.url){
+          img.src = firstItem.url;
+        }
+
+        // SAFETY FALLBACK
+        else{
+          img.src = "";
+        }
+
+      img.style.width = "100%";
+      img.style.height = "100%";
+      img.style.objectFit = "cover";
+      img.style.borderRadius = "10px";
+      img.style.opacity = "0.6";
+
+      day.innerHTML = `<div style="position:absolute;top:5px;left:8px;font-size:12px;">${i}</div>`;
+      day.style.position = "relative";
+
+      day.appendChild(img);
+
+      day.onclick = ()=> openMemory(dateKey);
+    } else {
+      day.innerText = i;
+      day.onclick = ()=> alert("No memory for this day yet ❤️");
+    }
+
+    container.appendChild(day);
+  }
+}
+
+
+// ==========================
+// 🔥 OPEN MEMORY (FIXED)
+// ==========================
+function openMemory(date){
+  const page = document.createElement("div");
+  page.className = "page";
+  page.style.display="block";
+
+  let items = memories[date];
+
+  // 🔥 support old data
+  if(!Array.isArray(items)){
+    items = [{type:"image", url: items}];
+  }
+
+  let currentIndex = 0;
+
+function getContent(item){
+    let url;
+    let type;
+
+    if(typeof item === "string"){
+      url = item;
+      type = "image";
+    } else {
+    url = item.url;
+    type = item.type;
+    }
+
+    if(type === "video"){
+      return `<video id="galleryMedia" controls src="${url}" style="width:100%;margin-top:20px;"></video>`;
+    } else {
+      return `<img id="galleryMedia" src="${url}" style="margin-top:20px;">`;
+    }
+}
+
+  page.innerHTML = `
+    <button class="backBtn" onclick="this.parentElement.remove()">← Back</button>
+    <h2>${date}</h2>
+
+    <div id="mediaContainer">
+      ${getContent(items[currentIndex])}
+    </div>
+
+    <div style="margin-top:15px; display:flex; justify-content:center; gap:10px;">
+      <button onclick="prevMedia()">⬅️</button>
+      <button onclick="nextMedia()">➡️</button>
+      <button onclick="deleteMedia()" style="background:red;">🗑️</button>
+    </div>
+  `;
+
+  document.body.appendChild(page);
+
+  // 🔥 NAVIGATION
+  window.prevMedia = function(){
+    currentIndex = (currentIndex - 1 + items.length) % items.length;
+    updateMedia();
+  }
+
+  window.nextMedia = function(){
+    currentIndex = (currentIndex + 1) % items.length;
+    updateMedia();
+  }
+
+  function updateMedia(){
+    document.getElementById("mediaContainer").innerHTML = getContent(items[currentIndex]);
+  }
+
+  // 🔥 DELETE
+  window.deleteMedia = function(){
+    if(!confirm("Delete this memory?")){
+      return;
+    }
+
+    items.splice(currentIndex,1);
+
+    let stored = JSON.parse(localStorage.getItem("memories")) || {};
+
+    if(items.length === 0){
+      delete stored[date];
+      page.remove();
+    } else {
+      stored[date] = items;
+      currentIndex = 0;
+      updateMedia();
+    }
+
+    localStorage.setItem("memories", JSON.stringify(stored));
+
+    // 🔥 refresh from localStorage instead
+    memories = stored;
+    generateCalendar();
+  }
+
+  // 🔥 SWIPE SUPPORT
+  let startX = 0;
+
+  page.addEventListener("touchstart", e=>{
+    startX = e.touches[0].clientX;
+  });
+
+  page.addEventListener("touchend", e=>{
+    let endX = e.changedTouches[0].clientX;
+
+    if(startX - endX > 50){
+      nextMedia();
+    }
+    if(endX - startX > 50){
+      prevMedia();
+    }
+  });
+}
+
+// ==========================
+// 🔥 CHANGE MONTH
+// ==========================
+function changeMonth(step){
+  currentDate.setMonth(currentDate.getMonth() + step);
+  generateCalendar();
+}
+
+
+/* ===========================
+   LEVEL SYSTEM
+=========================== */
+
+const gamelevels = [];
+const maxLevels = 250; // change this to how many levels you want
+
+for(let i = 1; i <= maxLevels; i++){
+  let type = (i % 2 === 0) ? "image" : "emoji"; // alternate emoji and image
+  let pairs = Math.min(3 + i, 20); // gradually increase pairs, max 20
+  let cols = Math.ceil(Math.sqrt(pairs * 2)); // make grid roughly square
+  gamelevels.push({ level: i, pairs, cols, type });
+}
+
+
+// =======================
+// 🎮 MEMORY MATCH GAME — LEVEL SYSTEM
+// =======================
+
+const levels = [
+  {pairs:8, cols:4},
+  {pairs:10, cols:5},
+  {pairs:12, cols:6},
+  {pairs:15, cols:6}
+];
+
+const coupleImages = [
+ "gameimage1.jpeg",
+ "gameimage2.jpeg",
+ "gameimage3.jpeg",
+ "gameimage4.jpeg",
+ "gameimage5.jpeg",
+ "gameimage6.jpeg",
+ "gameimage7.jpeg",
+ "gameimage8.jpeg",
+ "gameimage9.jpeg",
+ "gameimage10.jpeg",
+ "gameimage11.jpeg",
+ "gameimage12.jpeg",
+ "gameimage13.jpeg",
+ "gameimage14.jpeg",
+ "gameimage15.jpeg",
+ "gameimage16.jpeg",
+ "gameimage16.jpeg",
+ "gameimage17.jpeg",
+ "gameimage18.jpeg",
+ "gameimage19.jpeg",
+ "gameimage20.jpeg",
+ "gameimage21.jpeg",
+ "gameimage22.jpeg",
+ "gameimage23.jpeg",
+ "gameimage24.jpeg",
+ "gameimage25.jpeg",
+ "gameimage26.jpeg",
+ "gameimage27.jpeg",
+ "gameimage28.jpeg"
+];
+
+const emojisPool = ["❤️","🌙","💌","🎵","🌸","⭐","🍫","🎀","🔥","🥰","🎁","🌈","💍","🐻","🍓","🦋","🍀","☀️","🌹","🍩"];
+
+
+let unlockedLevel=parseInt(localStorage.getItem("unlockedLevel"))||1;
+let currentLevel=1;
+
+let firstCard=null;
+let secondCard=null;
+let lockBoard=false;
+let moves=0;
+
+function openGame(){
+  document.getElementById("gamePage").style.display="block";
+  startLevel(currentLevel);
+}
+
+function closeGame(){
+  document.getElementById("gamePage").style.display="none";
+}
+
+function startGame(){
+
+  const board=document.getElementById("gameBoard");
+  board.innerHTML="";
+
+  const current=levels[currentLevel-1];
+
+  document.getElementById("levelTitle").innerText =
+    "Level " + currentLevel;
+
+  board.style.gridTemplateColumns=
+  `repeat(${current.cols},1fr)`;
+
+  moves=0;
+  document.getElementById("moves").innerText=0;
+
+  let emojis=[...emojisPool]
+    .slice(0,current.pairs);
+
+  let gameCards=[...emojis,...emojis]
+    .sort(()=>0.5-Math.random());
+
+  gameCards.forEach(symbol=>{
+    const card=document.createElement("div");
+    card.className="card";
+    card.dataset.value=symbol;
+    card.innerText="❓";
+
+    card.onclick=()=>flipCard(card);
+
+    board.appendChild(card);
+  });
+
+  loadBestScore();
+}
+
+
+
+function flipCard(card, type){
+  if(lockBoard || card.classList.contains("flipped")) return;
+
+  card.classList.add("flipped");
+
+  if(type === "image"){
+    card.innerHTML = `<img src="${card.dataset.value}" style="width:100%;height:100%;object-fit:cover;border-radius:14px;">`;
+  } else { // emoji
+    card.innerHTML = `<span style="font-size:2.5rem; display:flex; align-items:center; justify-content:center; width:100%; height:100%;">${card.dataset.value}</span>`;
+  }
+
+  if(!firstCard){
+    firstCard = card;
+    return;
+  }
+
+  secondCard = card;
+  lockBoard = true;
+  moves++;
+  document.getElementById("moves").innerText = moves;
+
+  checkMatch();
+}
+
+function checkMatch(){
+
+if(firstCard.dataset.value===secondCard.dataset.value){
+
+firstCard.classList.add("matched");
+secondCard.classList.add("matched");
+
+firstCard.classList.add("flipped");
+secondCard.classList.add("flipped");
+
+resetTurn();
+checkWin();
+
+}else{
+
+setTimeout(()=>{
+
+[firstCard,secondCard].forEach(c=>{
+c.classList.remove("flipped");
+c.innerText="❓";
+c.innerHTML="❓";
+});
+
+resetTurn();
+
+},700);
+
+}
+
+}
+
+
+function resetTurn(){
+  firstCard=null;
+  secondCard=null;
+  lockBoard=false;
+}
+
+function checkWin() {
+  const totalPairs = gamelevels[currentLevel - 1].pairs; // use gamelevels consistently
+  const matched = document.querySelectorAll(".game-card.matched");
+
+  if (matched.length === totalPairs * 2) {
+    saveBestScore();
+
+    setTimeout(() => {
+      alert("❤️ Level Completed!");
+
+      // ⭐ ADD THIS LINE
+      checkSecretUnlock(currentLevel);
+
+      // Unlock next level if currentLevel equals unlockedLevel
+      if (currentLevel === unlockedLevel && unlockedLevel < gamelevels.length) {
+        unlockedLevel++;
+        localStorage.setItem("unlockedLevel", unlockedLevel);
+      }
+
+      buildLevelMap(); // refresh level buttons
+
+      // Auto start next level if exists
+      if (currentLevel < unlockedLevel) {
+        startLevel(currentLevel + 1);
+      }
+    }, 500);
+  }
+}
+
+// =======================
+// 💾 SCORE SYSTEM
+// =======================
+
+function saveBestScore(){
+
+let key="best_"+currentLevel;
+let best=localStorage.getItem(key);
+
+if(!best||moves<best){
+localStorage.setItem(key,moves);
+}
+
+loadBestScore();
+
+}
+
+function loadBestScore(){
+
+let best=localStorage.getItem("best_"+currentLevel);
+
+document.getElementById("bestScore").innerText=
+best?best:"--";
+
+}
+
+
+function buildLevelMap() {
+  const map = document.getElementById("levelMap");
+  map.innerHTML = "";
+
+  gamelevels.forEach((lvl, index) => {
+    const node = document.createElement("div");
+    node.classList.add("level-node");
+
+    const lvlNumber = index + 1; // levels start at 1
+
+    if (lvlNumber <= unlockedLevel) {
+      node.classList.add("level-open");
+      node.innerText = lvlNumber;
+
+      node.onclick = () => {
+        startLevel(lvlNumber);
+      };
+    } else {
+      node.classList.add("level-locked");
+      node.innerText = "🔒";
+    }
+
+    map.appendChild(node);
+  });
+}
+buildLevelMap();
+
+function startLevel(levelNumber){
+
+currentLevel=levelNumber;
+
+const lvl=gamelevels[levelNumber-1];
+
+document.getElementById("levelTitle").innerText="Level "+levelNumber;
+
+const board=document.getElementById("gameBoard");
+board.innerHTML="";
+board.style.gridTemplateColumns =
+`repeat(auto-fit,minmax(120px,1fr))`;
+
+moves=0;
+document.getElementById("moves").innerText=0;
+
+let symbols=[];
+
+if(lvl.type==="emoji"){
+symbols=[...emojisPool].slice(0,lvl.pairs);
+}else{
+symbols=[...coupleImages].slice(0,lvl.pairs);
+}
+
+let cards=[...symbols,...symbols]
+.sort(()=>Math.random()-0.5);
+
+cards.forEach(symbol=>{
+
+const card = document.createElement("div");
+card.className = "game-card";
+card.dataset.value = symbol;
+
+card.innerHTML = `
+  <div class="front">❓</div>
+  <div class="back"></div>
+`;
+
+card.onclick = () => flipCard(card, lvl.type);
+board.appendChild(card);
+
+});
+
+loadBestScore();
+
+}
+
+function levelCompleted(){
+
+ if(unlockedLevel < gamelevels.length){
+    unlockedLevel++;
+    localStorage.setItem("unlockedLevel",unlockedLevel);
+ }
+
+ buildLevelMap();
+}
+
+/* ===========================
+   🧩 PHOTO PUZZLE GAME
+=========================== */
+
+let puzzleSize = 3;
+let puzzleTiles = [];
+let emptyIndex = 8;
+let puzzleImage = "gameimage1.jpeg";
+
+function openPuzzle(){
+  document.getElementById("puzzlePage").style.display="block";
+
+  setTimeout(() => {
+    loadPuzzleImage();
+  }, 50);
+}
+
+function closePuzzle(){
+  document.getElementById("puzzlePage").style.display="none";
+}
+
+function loadPuzzleImage(){
+  puzzleImage =
+    document.getElementById("puzzleImageSelect").value;
+  initPuzzle();
+}
+
+function initPuzzle(){
+
+  const board = document.getElementById("puzzleBoard");
+  board.innerHTML="";
+
+  puzzleTiles = [];
+
+  for(let i=0;i<9;i++){
+    puzzleTiles.push(i);
+  }
+
+  emptyIndex = 8;
+
+  renderPuzzle();
+}
+
+function renderPuzzle(){
+
+  const board=document.getElementById("puzzleBoard");
+  board.innerHTML="";
+
+  puzzleTiles.forEach((value,index)=>{
+
+    const tile=document.createElement("div");
+
+    if(value===8){
+      tile.className="puzzle-tile puzzle-empty";
+    }else{
+      tile.className="puzzle-tile";
+
+      const x=value%3;
+      const y=Math.floor(value/3);
+
+      tile.style.backgroundImage=`url(${puzzleImage})`;
+      tile.style.backgroundPosition=
+        `${(x/2)*100}% ${(y/2)*100}%`;
+    }
+
+    tile.onclick=()=>moveTile(index);
+
+    board.appendChild(tile);
+  });
+}
+
+function moveTile(index){
+
+  const row = Math.floor(index / 3);
+  const col = index % 3;
+
+  const emptyRow = Math.floor(emptyIndex / 3);
+  const emptyCol = emptyIndex % 3;
+
+  const isAdjacent =
+    (row === emptyRow && Math.abs(col-emptyCol)===1) ||
+    (col === emptyCol && Math.abs(row-emptyRow)===1);
+
+  if(!isAdjacent) return;
+
+  [puzzleTiles[index],puzzleTiles[emptyIndex]] =
+  [puzzleTiles[emptyIndex],puzzleTiles[index]];
+
+  emptyIndex=index;
+
+  renderPuzzle();
+  checkPuzzleWin();
+}
+
+function shufflePuzzle(){
+
+  for(let i=0;i<200;i++){
+
+    const moves=[
+      emptyIndex-1,
+      emptyIndex+1,
+      emptyIndex-3,
+      emptyIndex+3
+    ].filter(i => i>=0 && i<9);
+
+    const rand =
+      moves[Math.floor(Math.random()*moves.length)];
+
+    [puzzleTiles[rand],puzzleTiles[emptyIndex]] =
+    [puzzleTiles[emptyIndex],puzzleTiles[rand]];
+
+    emptyIndex = rand;
+  }
+
+  renderPuzzle(); // ⭐ VERY IMPORTANT
+}
+
+function checkPuzzleWin(){
+
+  const solved=puzzleTiles.every((v,i)=>v===i);
+
+  if(solved){
+    setTimeout(()=>{
+      alert("❤️ Puzzle Completed!");
+    },300);
+  }
+}
+
+
+
+function createFloatingLetter(secret){
+
+  const letter = document.createElement("div");
+
+  letter.className = "secret";
+  letter.innerHTML = "💌";
+
+  letter.style.top = Math.random()*80 + "%";
+  letter.style.left = Math.random()*80 + "%";
+
+  letter.onclick = () => openSecret(secret);
+
+  document.body.appendChild(letter);
+}
+
+function checkSecretUnlock(level){
+
+  if(level % 5 !== 0) return;
+
+  let unlocked = JSON.parse(localStorage.getItem("unlockedLetters")) || [];
+
+  if(unlocked.includes(level)) return; // prevent duplicate
+
+  const index = (level / 5) - 1;
+
+  if(index < unlockedMessages.length){
+      createFloatingLetter(unlockedMessages[index]);
+      unlocked.push(level);
+      localStorage.setItem("unlockedLetters", JSON.stringify(unlocked));
+  }
+}
+
+function closeSecret(){
+document.getElementById("secretModal").style.display="none";
+}
+
+function checkBirthday(){
+
+    const today = new Date();
+    const month = today.getMonth()+1;
+    const day = today.getDate();
+
+
+    if(month === specialDay.month && day === specialDay.day){
+
+        document.getElementById("birthdayText").innerText =
+            specialDay.message;
+
+        document.getElementById("birthdayPopup").style.display="flex";
+
+        launchConfetti();
+        launchBalloons();
+        launchFireworks();
+    }
+}
+
+function closeBirthday(){
+    document.getElementById("birthdayPopup").style.display="none";
+}
+
+function launchConfetti(){
+
+    for(let i=0;i<40;i++){
+
+        const conf=document.createElement("div");
+
+        conf.innerHTML="🎉";
+        conf.style.position="fixed";
+        conf.style.left=Math.random()*100+"%";
+        conf.style.top="-20px";
+        conf.style.fontSize="24px";
+        conf.style.animation="fall 3s linear forwards";
+
+        document.body.appendChild(conf);
+
+        setTimeout(()=>conf.remove(),3000);
+    }
+}
+
+window.addEventListener("load", () => {
+  checkBirthday();
+  let unlocked =
+      JSON.parse(localStorage.getItem("unlockedLetters")) || [];
+
+  unlocked.forEach(level => {
+
+      const index = (level / 5) - 1;
+
+      if(unlockedMessages[index]){
+          createFloatingLetter(unlockedMessages[index]);
+      }
+
+  });
+
+});
+
+
+const unlockedMessages = [
+{ text:"Shagiiiiiii", bg:"gameimage1.jpeg" },
+{ text:"Shagiiiiiii, You make ordinary days magical ✨",
+   bg:"gameimage18.jpeg" 
+},
+{ text:"I still get excited talking to you ❤️ Muaaaaahhhhhhh",
+   bg:"aaa5.jpeg" 
+},
+{ text:"You are my safest place Shagiiiii.",
+  bg:"sss5.jpeg" 
+},
+{ text:"Every level u beat is another reason I love you.",
+   bg:"aaa1.jpeg" 
+},
+{ text:"You are my favorite notification 💬",
+   bg:"sss19.jpeg" 
+},
+{ text:"Forever isn't long enough with you.", bg:"aaa3.jpeg" },
+{ text:"You + Me = Always.", bg:"sss10.jpeg" },
+{ text:"You are my calm in chaos.", bg:"aaa4.jpeg" },
+{ text:"I choose you again and again and again.", bg:"sss29.jpeg" },
+{ text:"My heart feels home with you.", bg:"sss20.jpeg" },
+{ text:"shagiiii, please dont ever leave me", bg:"sss24.jpeg" },
+{ text:"please dont hate me, i love you sooo much that even you cant imagine. im not joking, its real, pleae understand.", bg:"sss21.jpeg" },
+{ text:"I hate saying goodbye to you.", bg:"sss28.jpeg" },
+{ text:"while having a fight, dont always think that i hate you or i dont love you. i always love you . all the small fights and all are coming from the love i have for you the fear of losing you", bg:"sss16.jpeg" },
+{ text:"You are the reason behind my smiles.", bg:"aaa6.jpeg" },
+{ text:"You make life feel like a movie.", bg:"aaa7.jpeg" },
+{ text:"Shagi please dont hate me while you are angry", bg:"aaa8.jpeg" },
+{ text:"please dont leave me while you are angry, you dont understand the pain i bear while you leave", bg:"aaa9.jpeg" },
+{ text:"I love our story.", bg:"aaa10.jpeg" },
+{ text:"You are my greatest gift 🎁", bg:"aaa11.jpeg" },
+{ text:"please dont cheat on me shagi, i cant see it", bg:"aaa12.jpeg" },
+{ text:"No matter what happens, I choose you.", bg:"aaa13.jpeg" },
+{ text:"You are my soft place to fall.", bg:"bbb1.jpeg" },
+{ text:"My world is better with you in it.", bg:"bbb2.jpeg" },
+{ text:"If love had a face, it would be yours.", bg:"sss3.jpeg" },
+{ text:"You make ordinary moments unforgettable.", bg:"sss4.jpeg" },
+{ text:"You are my endless smile.", bg:"sss6.jpeg" },
+{ text:"I feel strongest with you beside me.", bg:"sss7.jpeg" },
+{ text:"You are my forever adventure 🌙", bg:"sss8.jpeg" },
+{ text:"I am proud to love you.", bg:"sss9.jpeg" },
+{ text:"You are my forever favorite.", bg:"sss10.jpeg" },
+{ text:"You complete my happiness.", bg:"sss22.jpeg" },
+{ text:"You make love feel real.", bg:"sss23.jpeg" },
+{ text:"I treasure us.", bg:"sss24.jpeg" },
+{ text:"You are my peaceful place.", bg:"sss25.jpeg" },
+{ text:"I feel lucky to have you.", bg:"sss26.jpeg" },
+{ text:"You make my heart warm.", bg:"sss27.jpeg" },
+{ text:"I want every future with you.", bg:"sss28.jpeg" },
+{ text:"You are my always.", bg:"aaa2.jpeg" },
+{ text:"I cherish every second with you.", bg:"" },
+{ text:"You are my little miracle.", bg:"" },
+{ text:"You make everything meaningful.", bg:"" },
+{ text:"I fall for you more each day.", bg:"" },
+{ text:"You are my dream come true.", bg:"" },
+{ text:"My heart always chooses you.", bg:"" },
+{ text:"You are my person.", bg:"" },
+{ text:"I love loving you.", bg:"" },
+{ text:"You are my sunshine on difficult days ☀️", bg:"" },
+{ text:"I am grateful for you every day.", bg:"" },
+{ text:"You make my heart peaceful.", bg:"" },
+{ text:"You are my sweetest habit.", bg:"" },
+{ text:"I adore everything about you.", bg:"" },
+{ text:"Even silence feels beautiful with you.", bg:"" },
+{ text:"You make my world softer.", bg:"" },
+{ text:"I found home in you.", bg:"" },
+{ text:"You are my favorite hello.", bg:"" },
+{ text:"I hate saying goodbye to you.", bg:"" },
+{ text:"I smile more because of you.", bg:"" },
+{ text:"My heart feels at home with you.", bg:"" },
+{ text:"You are my happy thought.", bg:"" },
+{ text:"I never get tired of loving you.", bg:"" },
+{ text:"You make love feel easy.", bg:"" },
+{ text:"With you, everything feels right.", bg:"" },
+{ text:"I love our little moments.", bg:"" },
+{ text:"You are my forever comfort.", bg:"" },
+{ text:"You are my best decision.", bg:"" },
+{ text:"I love growing with you.", bg:"" },
+{ text:"I love the way you exist in my life.", bg:"" },
+{ text:"You are my calm in chaos.", bg:"" },
+{ text:"I choose you again and again.", bg:"" },
+{ text:"Every memory with you feels special.", bg:"" },
+{ text:"You are my favorite person.", bg:"" }
+];
+
+let currentQuestion = 0;
+let score = 0;
+const quizQuestions = [
+{
+    question: "Who said 'I love you' first?",
+    answers:["You","Me","Both together"],
+    correct:0
+},
+{
+    question: "Our favourite activity together?",
+    answers:["Talking all night","yeyeeyeyeeeeyehh","Eating together(fooodeeeeee)"],
+    correct:2
+},
+{
+    question: "What am I to you?",
+    answers:["Just someone","Your person ❤️","Neighbour","stranger", "husband"],
+    correct:4
+},
+{
+    question: "on which date did i proposed you",
+    answers:["13/02/2022","23/12/2023","13/02/2023","23/12/2022"],
+    correct:3
+},
+{
+    question: "on which date did you kissed me first ?",
+    answers:["13/02/2022","14/02/2023","13/02/2023","14/02/2022"],
+    correct:1
+},
+{
+    question: "on which date did i gifted us ring",
+    answers:["13/02/2022","04/04/2023","04/04/2022","14/02/2022"],
+    correct:1
+}
+];
+
+function openQuiz(){
+    document.getElementById("quizGame").style.display="flex";
+    currentQuestion = 0;
+    score = 0;
+    showQuestion();
+}
+
+function closeQuiz(){
+    document.getElementById("quizGame").style.display="none";
+}
+
+function showQuestion(){
+    if(currentQuestion >= quizQuestions.length) return;
+    const q = quizQuestions[currentQuestion];
+
+    document.getElementById("question").innerText = q.question;
+
+    const answersDiv = document.getElementById("answers");
+    answersDiv.innerHTML="";
+
+    q.answers.forEach((answer,index)=>{
+        const btn = document.createElement("button");
+        btn.innerText = answer;
+        btn.onclick = ()=>checkAnswer(index);
+        answersDiv.appendChild(btn);
+    });
+}
+
+function checkAnswer(index){
+
+    if(index === quizQuestions[currentQuestion].correct){
+        score++;
+    }
+
+    currentQuestion++;
+
+    // ✅ stop quiz safely
+    if(currentQuestion >= quizQuestions.length){
+        showResult();
+        return;
+    }
+
+    showQuestion();
+}
+
+function showResult(){
+
+    document.getElementById("question").innerText="Quiz Finished ❤️";
+
+    document.getElementById("answers").innerHTML="";
+
+    document.getElementById("quizResult").innerText =
+        "You scored " + score + " / " + quizQuestions.length;
+
+    if(score === quizQuestions.length){
+        openSecret({
+    text:"You know us perfectly ❤️"
+    });
+    }
+}
+
+
+function launchBalloons(){
+
+  const balloons = ["🎈","🎈","🎈","🎉","❤️","✨"];
+
+  for(let i=0;i<25;i++){
+
+    const b = document.createElement("div");
+    b.className="balloon";
+    b.innerHTML =
+      balloons[Math.floor(Math.random()*balloons.length)];
+
+    b.style.left = Math.random()*100 + "vw";
+    b.style.animationDuration = (5 + Math.random()*5)+"s";
+
+    document.body.appendChild(b);
+
+    setTimeout(()=>b.remove(),10000);
+  }
+}
+
+function launchFireworks(){
+
+  for(let i=0;i<40;i++){
+
+    const fw=document.createElement("div");
+    fw.className="firework";
+
+    fw.style.top=Math.random()*80+"vh";
+    fw.style.left=Math.random()*100+"vw";
+
+    document.body.appendChild(fw);
+
+    setTimeout(()=>fw.remove(),1000);
+  }
+}
+
+
+function playNightMusic(){
+
+  const now = new Date();
+  const hour = now.getHours();
+
+  // 🌙 Night time (change if you want)
+  const isNight = (hour >= 21 || hour <= 5);
+
+  if(!isNight) return;
+
+  const today = now.toDateString();
+
+  let savedDay = localStorage.getItem("musicDay");
+  let savedSong = localStorage.getItem("musicSong");
+
+  // 🎵 choose new song once per day
+  if(savedDay !== today){
+
+      const random =
+        nightPlaylist[Math.floor(Math.random()*nightPlaylist.length)];
+
+      localStorage.setItem("musicDay", today);
+      localStorage.setItem("musicSong", random);
+
+      savedSong = random;
+  }
+
+  const audio = document.getElementById("nightMusic");
+
+  audio.src = savedSong;
+  audio.volume = 0.4;
+
+  // browsers need interaction first
+ const muted = localStorage.getItem("musicMuted");
+
+if(muted !== "true"){
+    audio.play().then(()=>{
+        musicPlaying = true;
+        document.getElementById("musicToggle").innerText="🎵";
+    }).catch(()=>{});
+}else{
+    document.getElementById("musicToggle").innerText="🔇";
+}
+}
+
+let musicPlaying = false;
+
+function toggleMusic(){
+
+  const audio = document.getElementById("nightMusic");
+
+  if(musicPlaying){
+      audio.pause();
+      musicPlaying = false;
+      localStorage.setItem("musicMuted","true");
+      document.getElementById("musicToggle").innerText="🔇";
+  }else{
+      audio.play();
+      musicPlaying = true;
+      localStorage.setItem("musicMuted","false");
+      document.getElementById("musicToggle").innerText="🎵";
+  }
+}
+
+// ==========================
+// 🔥 INITIAL LOAD
+// ==========================
+window.onload = function(){
+  loadMemories();
+  //playNightMusic();
+}
+
+window.addEventListener("resize",()=>{
+  document.body.style.height = window.innerHeight + "px";
+});
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("service-worker.js")
+    .then(() => console.log("Service Worker Registered"));
+}
+</script>
+<div id="birthdayPopup" class="birthday-popup">
+    <div class="birthday-box">
+        <h1 id="birthdayText">Happy Birthday ❤️</h1>
+        <button onclick="closeBirthday()">Open Game 🎮</button>
+    </div>
+</div>
+
+<audio id="nightMusic" loop></audio>
+</body>
+</html>
